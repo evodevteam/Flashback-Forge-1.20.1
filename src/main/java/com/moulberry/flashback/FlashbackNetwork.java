@@ -37,8 +37,8 @@ public final class FlashbackNetwork {
     private static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder
         .named(Flashback.createResourceLocation("main"))
         .networkProtocolVersion(() -> PROTOCOL)
-        .clientAcceptedVersions(PROTOCOL::equals)
-        .serverAcceptedVersions(PROTOCOL::equals)
+        .clientAcceptedVersions(NetworkRegistry.acceptMissingOr(PROTOCOL))
+        .serverAcceptedVersions(NetworkRegistry.acceptMissingOr(PROTOCOL))
         .simpleChannel();
 
     private static int nextId;
